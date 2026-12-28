@@ -1,0 +1,11 @@
+# Direct Python dependencies for completed MicAlign stages.
+-c DynamicCodeAnalysis/constraints.txt
+# Declaration's policy crawler and classifier:
+requests>=2.32,<3
+beautifulsoup4>=4.13,<5
+selenium>=4.28,<5
+# Observation's APK scanner:
+androguard==4.1.4
+loguru==0.7.3
+# DynamicCodeAnalysis MobileRun client (Frida tools have a separate local environment):
+mobilerun==0.6.22

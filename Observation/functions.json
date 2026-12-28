@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "functions": [
+    {
+      "id": "media_recorder_start",
+      "class_name": "android.media.MediaRecorder",
+      "method_name": "start",
+      "descriptor": "()V"
+    },
+    {
+      "id": "media_recorder_set_audio_source",
+      "class_name": "android.media.MediaRecorder",
+      "method_name": "setAudioSource",
+      "descriptor": "(I)V"
+    },
+    {
+      "id": "audio_record_start",
+      "class_name": "android.media.AudioRecord",
+      "method_name": "startRecording",
+      "descriptor": "()V"
+    },
+    {
+      "id": "audio_record_read_overloads",
+      "class_name": "android.media.AudioRecord",
+      "method_name": "read"
+    },
+    {
+      "id": "audio_record_start_with_sync_event",
+      "class_name": "android.media.AudioRecord",
+      "method_name": "startRecording",
+      "descriptor": "(Landroid/media/MediaSyncEvent;)V"
+    },
+    {
+      "id": "audio_record_builder_build",
+      "class_name": "android.media.AudioRecord$Builder",
+      "method_name": "build"
+    },
+    {
+      "id": "speech_recognizer_create",
+      "class_name": "android.speech.SpeechRecognizer",
+      "method_name": "createSpeechRecognizer"
+    },
+    {
+      "id": "speech_recognizer_start_listening",
+      "class_name": "android.speech.SpeechRecognizer",
+      "method_name": "startListening",
+      "descriptor": "(Landroid/content/Intent;)V"
+    }
+  ]
+}
