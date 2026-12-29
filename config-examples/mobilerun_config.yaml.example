@@ -1,0 +1,12 @@
+_version: 7
+llm_profiles:
+  manager: &gateway_profile
+    provider: OpenAILike
+    model: "REPLACE_WITH_MODEL_ID"
+    base_url: "https://gateway.example.invalid/v1"
+    kwargs:
+      api_key: "REPLACE_WITH_GATEWAY_TOKEN"
+  executor: *gateway_profile
+  fast_agent: *gateway_profile
+  app_opener: *gateway_profile
+  structured_output: *gateway_profile

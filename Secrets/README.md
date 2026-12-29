@@ -14,6 +14,25 @@ all credential files local; do not include them in a manual GitHub upload.
 | `mobilerun_config.yaml` | Local MobileRun model and gateway configuration |
 | `adbkey`, `adbkey.pub` | ADB authorization key pair for the prepared device |
 
+## Start from the checked-in examples
+
+The files in config-examples/ contain placeholders or an empty account map.
+Copy them to this ignored directory without overwriting existing local
+credentials:
+
+    cp -n config-examples/apkeep.ini.example Secrets/apkeep.ini
+    cp -n config-examples/ollama.env.example Secrets/ollama.env
+    cp -n config-examples/mobilerun_config.yaml.example Secrets/mobilerun_config.yaml
+    cp -n config-examples/dynamic_analysis_credentials.json.example Secrets/dynamic_analysis_credentials.json
+    chmod 700 Secrets
+    chmod 600 Secrets/apkeep.ini Secrets/ollama.env Secrets/mobilerun_config.yaml Secrets/dynamic_analysis_credentials.json
+
+Replace every REPLACE_WITH value before a live run. Obtain the Google Play
+AAS token for your own account using apkeep's documented Google Play
+procedure: https://github.com/EFForg/apkeep/blob/master/USAGE-google-play.md.
+Generate the ADB key pair locally using the device setup steps in
+DynamicCodeAnalysis/README.md; no key example is distributed.
+
 ## File formats
 
 All values below are placeholders. Create the files locally and replace the

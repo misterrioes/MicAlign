@@ -110,13 +110,15 @@ def main() -> None:
     parser.add_argument("--output", type=Path, help="full-cohort dynamic output")
     parser.add_argument("--device", default=dynamic.DEVICE)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--explore-steps", type=int, default=120,
+                        help="maximum MobileRun steps per app exploration (default: 120)")
     parser.add_argument("--resume-mode", choices=dynamic.RESUME_MODES,
                         default="untouched")
     parser.add_argument("--prepare-only", action="store_true",
                         help="write candidate input without starting phone analysis")
     args = parser.parse_args()
-    if args.retries < 0:
-        parser.error("--retries must be nonnegative")
+    if args.retries < 0 or args.explore_steps < 1:
+        parser.error("--retries must be nonnegative and --explore-steps positive")
     if args.mode == "all" and args.input is None:
         parser.error("--mode all requires --input")
     source = stage_input("dynamic", args.input)
@@ -137,6 +139,7 @@ def main() -> None:
         validate_runtime()
         dynamic.run(candidate_path, candidate_result, device=args.device,
                     retries=args.retries, resume_mode=args.resume_mode,
+                    explore_steps=args.explore_steps,
                     log_dir=WORK / "logs" / args.mode / tag)
         candidate_results = read_jsonl(candidate_result)
     else:

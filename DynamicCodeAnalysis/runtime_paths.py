@@ -7,7 +7,8 @@ from pathlib import Path
 
 STAGE = Path(__file__).resolve().parent
 ROOT = STAGE.parent
-WORK = STAGE / "work"
+WORK = (Path(os.environ["MICALIGN_RUN_ROOT"]).resolve() / "dynamic_work"
+        if os.environ.get("MICALIGN_RUN_ROOT") else STAGE / "work")
 SECRETS = ROOT / "Secrets"
 ADB = STAGE / "tools" / "adb"
 FRIDA = ROOT / ".frida-venv" / "bin" / "frida"

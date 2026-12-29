@@ -1,5 +1,21 @@
 # App metadata filter
 
+## Obtaining the source dataset
+
+The full 2024-12-12 Android app metadata snapshot is restricted and is not
+distributed in Git. Request access from the maintainer at
+philipp.trilk@live.de, then place
+the received UTF-8 JSONL file at
+PreFiltering/metadata-2024-12-12.jsonl. Each nonblank line must be a JSON
+object. The standard filter uses pkg, permissions (including the Microphone
+category), sdk.target, downloads, and availableInDe. Downstream stages also
+require unique valid pkg values and nonempty base64-encoded app labels.
+Keep the raw file and the filtered output local; both are ignored by Git.
+
+The repository's data/sample_random_n600_seed44.jsonl permits a direct
+Expectation run without the restricted source. Recreating a new random
+sample or rerunning the full prefilter requires the source snapshot.
+
 PreFiltering uses only Python's standard library. Its `requirements.txt` has
 no third-party packages. From this project folder, create the environment
 once and install this stage's requirements:
@@ -14,10 +30,6 @@ Run the filter with all standard steps enabled:
 ```bash
 .venv/bin/python PreFiltering/filter_apps.py PreFiltering/metadata-2024-12-12.jsonl
 ```
-
-The full metadata file is not included in Git. Request access from the
-maintainer at philipp.trilk@live.de, then place the obtained file at
-`PreFiltering/metadata-2024-12-12.jsonl` before running the command.
 
 The output defaults to `PreFiltering/metadata-2024-12-12_filtered.jsonl`.
 The filtered file and Play Store cache are local outputs and are not included

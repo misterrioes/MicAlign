@@ -10,7 +10,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
+RUN_ROOT = Path(os.environ["MICALIGN_RUN_ROOT"]).resolve() if os.environ.get("MICALIGN_RUN_ROOT") else None
+DATA = RUN_ROOT / "data" if RUN_ROOT else ROOT / "data"
 MANIFEST = DATA / "run_manifest.json"
 SECRETS = ROOT / "Secrets"
 FILTERED_METADATA = ROOT / "PreFiltering" / "metadata-2024-12-12_filtered.jsonl"

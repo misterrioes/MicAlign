@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from run_common import (DATA, read_jsonl, record_stage, resolve_manifest_ref,
+from run_common import (DATA, RUN_ROOT, read_jsonl, record_stage, resolve_manifest_ref,
                         stage_input, stage_output, write_jsonl)
 import batchPipeline as batch
 from downloadAPKS import (BASE, DEFAULT_APKEEP, DEFAULT_APKEEP_INI,
@@ -17,7 +17,7 @@ from downloadAPKS import (BASE, DEFAULT_APKEEP, DEFAULT_APKEEP_INI,
 from scanFunctionReferences import DEFAULT_FUNCTIONS
 
 LOGGER = logging.getLogger(__name__)
-WORK = BASE / "work"
+WORK = RUN_ROOT / "observation_work" if RUN_ROOT else BASE / "work"
 NATIVE_DONE = {"ok", "no_native_libraries"}
 
 

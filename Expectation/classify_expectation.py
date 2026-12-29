@@ -15,7 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from run_common import DATA, load_gateway_token
+from run_common import DATA, RUN_ROOT, load_gateway_token
 
 
 DEFAULT_API_URL = "https://gateway.snet.tu-berlin.de/echelon/ollama/v1/chat/completions"
@@ -24,7 +24,8 @@ LOG = logging.getLogger("expectation")
 
 
 def configure_logging(output: Path, log_file: Path | None = None) -> Path:
-    path = log_file or Path(__file__).resolve().parent / "work/logs" / f"{output.stem}.log"
+    path = log_file or (RUN_ROOT / "expectation_work/logs" if RUN_ROOT else
+                        Path(__file__).resolve().parent / "work/logs") / f"{output.stem}.log"
     path.parent.mkdir(parents=True, exist_ok=True)
     LOG.setLevel(logging.INFO)
     for handler in LOG.handlers:

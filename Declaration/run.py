@@ -8,10 +8,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from run_common import DATA, load_gateway_token, read_jsonl, record_stage, slug, stage_input, stage_output, write_jsonl
+from run_common import DATA, RUN_ROOT, load_gateway_token, read_jsonl, record_stage, slug, stage_input, stage_output, write_jsonl
 
 VALUES = {"undeclared": 0, "uncertain": 0.5, "declared": 1}
-WORK_ROOT = Path(__file__).resolve().parent / "work/policy_crawl"
+WORK_ROOT = (RUN_ROOT / "declaration_work" if RUN_ROOT else
+             Path(__file__).resolve().parent / "work/policy_crawl")
 
 
 def eligible(row, mode="pipeline"):

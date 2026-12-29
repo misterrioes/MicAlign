@@ -10,9 +10,9 @@ checkpoint after each app. It preserves all input rows in the final JSONL.
 Use Python 3.12 and the project environment:
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-python3 -m venv .frida-venv
+python3.12 -m venv .frida-venv
 .frida-venv/bin/python -m pip install -r DynamicCodeAnalysis/frida-requirements.txt
 ```
 
@@ -31,6 +31,61 @@ have Google Play, root access, and a Frida server compatible with the local
 Frida client at `/data/local/tmp/frida-server`; the runner starts it through
 `su` when needed. The default serial is `9A251FFAZ00CZ6`; use `--device` for
 another device.
+
+## Prepare and verify the Android device
+
+Use a rooted Android device with Google Play installed and signed in to a
+dedicated test account. Enable Developer options and USB debugging, connect
+the device, unlock it, and accept its RSA debugging prompt. Android's
+instructions are at https://developer.android.com/tools/adb.
+
+From the MicAlign directory, generate the repository-local ADB key pair once
+on a fresh clone. Never regenerate it over a key already authorized by the
+device. The runtime sets ADB_VENDOR_KEYS to this key automatically:
+
+    DynamicCodeAnalysis/tools/adb keygen Secrets/adbkey
+    chmod 600 Secrets/adbkey
+    export ADB_VENDOR_KEYS="$PWD/Secrets/adbkey"
+    DynamicCodeAnalysis/tools/adb devices -l
+
+Choose the serial shown with status device, set SERIAL to that value, and put
+the same value in orchestrator_config.json as dynamic.device. Check root access
+and Google Play before installing any test app:
+
+    export SERIAL=REPLACE_WITH_ADB_SERIAL
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" shell su -c id
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" shell pm path com.android.vending
+
+The root check must show uid 0. Install a frida-server build for the device's
+CPU architecture whose version exactly matches the local Frida client.
+Download it from https://github.com/frida/frida/releases, decompress it, and
+push the resulting executable to the path required by the runner. Frida's
+Android setup guide is at https://frida.re/docs/android/.
+
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" shell getprop ro.product.cpu.abilist
+    .frida-venv/bin/frida --version
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" push /path/to/frida-server /data/local/tmp/frida-server
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" shell chmod 755 /data/local/tmp/frida-server
+    DynamicCodeAnalysis/tools/adb -s "$SERIAL" shell su -c '/data/local/tmp/frida-server >/dev/null 2>&1 &'
+    .frida-venv/bin/frida-ps -D "$SERIAL"
+
+The runner starts an installed server through su when it is not already
+running. A missing or mismatched server is a setup failure, not a negative
+microphone observation.
+
+Copy config-examples/mobilerun_config.yaml.example to the ignored
+Secrets/mobilerun_config.yaml as described in the root README. Set its
+OpenAI-compatible model, base URL, and API key for your authorized gateway.
+The runner sets MOBILERUN_CONFIG to this file and uses the local Mobilerun
+launcher. These checks verify the local launchers and required paths without
+running an app:
+
+    .venv/bin/mobilerun --version
+    PYTHONPATH=DynamicCodeAnalysis .venv/bin/python -c 'from runtime_paths import validate_runtime; validate_runtime()'
+
+The path check does not verify gateway access. Supply the ignored
+Secrets/dynamic_google_password only if Google sign-in requires it, and use
+Secrets/dynamic_analysis_credentials.json for app-specific test accounts.
 
 ## Modes
 

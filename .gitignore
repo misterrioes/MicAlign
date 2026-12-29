@@ -4,6 +4,7 @@
 /data/*
 !/data/sample_random_n600_seed44.jsonl
 /PreFiltering/*.jsonl
+/orchestrator_config.json
 /.venv/
 /.frida-venv/
 __pycache__/

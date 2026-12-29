@@ -1,0 +1,9 @@
+# Complete resolved Frida environment on Python 3.12 / Linux x86-64.
+# Keep separate from constraints.txt: MobileRun uses WebSockets 16.1.1.
+colorama==0.4.6
+frida==17.24.1
+frida-tools==14.11.0
+prompt_toolkit==3.0.53
+Pygments==2.21.1
+wcwidth==0.9.6
+websockets==13.1

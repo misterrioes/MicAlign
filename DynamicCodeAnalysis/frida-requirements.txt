@@ -1,3 +1,4 @@
 # Install into MicAlign/.frida-venv from inside the MicAlign folder.
+-c frida-constraints.txt
 frida-tools==14.11.0
 frida==17.24.1

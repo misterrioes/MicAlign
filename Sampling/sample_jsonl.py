@@ -2,8 +2,10 @@
 """Draw a reproducible random sample of non-empty JSONL rows."""
 
 import argparse
+import os
 import random
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -40,9 +42,20 @@ def sample_jsonl(source: Path, destination: Path, size: int, seed: int) -> int:
         raise ValueError(f"sample size {size} exceeds the {count} non-empty input rows")
 
     selected.sort(key=lambda item: item[0])
-    with destination.open("xb") as output_file:
-        for _, line in selected:
-            output_file.write(line if line.endswith(b"\n") else line + b"\n")
+    staged = None
+    try:
+        with tempfile.NamedTemporaryFile("wb", dir=destination.parent,
+                                         prefix=f".{destination.name}.",
+                                         delete=False) as output_file:
+            staged = Path(output_file.name)
+            for _, line in selected:
+                output_file.write(line if line.endswith(b"\n") else line + b"\n")
+            output_file.flush()
+            os.fsync(output_file.fileno())
+        os.link(staged, destination)
+    finally:
+        if staged is not None:
+            staged.unlink(missing_ok=True)
     return count
 
 

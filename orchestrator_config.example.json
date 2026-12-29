@@ -1,0 +1,53 @@
+{
+  "sampling": {
+    "size": 600,
+    "seed": 42,
+    "output": null
+  },
+  "expectation": {
+    "models": ["gemma4:31b", "qwen3.8-flash-next", "mistral-small3.2:24b-instruct-2506-q8_0"],
+    "temperature": 0,
+    "seeds": null,
+    "output": null,
+    "api_url": "https://gateway.example.invalid/v1/chat/completions",
+    "retries": 2,
+    "retry_failed": false,
+    "timeout": 60,
+    "workers": 4,
+    "log_file": null
+  },
+  "declaration": {
+    "output": null,
+    "model": "gemma4:31b",
+    "retry_model": null,
+    "api_timeout": 120,
+    "chunk_size": 20000,
+    "stream": false,
+    "retry_failed": false,
+    "force_crawl": false,
+    "no_browser": false,
+    "processes": 4,
+    "validation_retries": 2,
+    "validation_temperature": 0.2
+  },
+  "observation": {
+    "output": null,
+    "batch_output": null,
+    "processes": 1,
+    "retry_all": false,
+    "local_only": false,
+    "split_apks": false,
+    "worker_timeout": 3600,
+    "apk_directory": "apks",
+    "functions": "Observation/functions.json",
+    "apkeep": "Observation/tools/apkeep-x86_64-unknown-linux-gnu",
+    "apkeep_ini": "Secrets/apkeep.ini"
+  },
+  "dynamic": {
+    "output": null,
+    "device": "REPLACE_WITH_ADB_SERIAL",
+    "retries": 2,
+    "explore_steps": 120,
+    "resume_mode": "untouched"
+  }
+}
